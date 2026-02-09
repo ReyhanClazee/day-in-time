@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker</title>
+    <!-- SheetJS untuk export Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <div id="mainContent" class="p-4 pb-24"></div>
+    
+    <div class="dock-container dock-bg border-primary">
+        <div id="dockMenu" style="display: flex; justify-content: space-around; width: 100%; max-width: 28rem; margin: 0 auto;"></div>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="hide fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px);">
+        <div class="bg-primary rounded-2xl w-full" style="max-width: 420px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+            <div style="padding: 1.5rem; border-bottom: 1px solid; display: flex; align-items: center; justify-content: space-between;" class="border-primary">
+                <h3 class="text-xl font-bold text-primary">Tambah Transaksi</h3>
+                <button type="button" onclick="closeModal()" style="width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; transition: all 0.2s; background-color: rgba(239, 68, 68, 0.1); flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="transactionForm" style="padding: 1.5rem;">
+                <div style="margin-bottom: 1.25rem;">
+                    <label class="text-xs font-semibold text-secondary mb-2" style="display: block; text-transform: uppercase; letter-spacing: 0.5px;">Tipe Transaksi</label>
+                    <select id="formType" required style="height: 2.75rem; font-size: 0.9375rem;">
+                        <option value="expense">💸 Pengeluaran</option>
+                        <option value="income">💰 Pemasukan</option>
+                        <option value="debt">💳 Hutang</option>
+                        <option value="receivable">🤝 Piutang</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 1.25rem;">
+                    <label class="text-xs font-semibold text-secondary mb-2" style="display: block; text-transform: uppercase; letter-spacing: 0.5px;">Jumlah</label>
+                    <div style="position: relative;">
+                        <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-weight: 600; font-size: 1rem;" class="text-primary">Rp</span>
+                        <input type="number" id="formAmount" placeholder="0" required style="font-size: 1rem; padding-left: 3rem; font-weight: 600;">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.25rem;">
+                    <label class="text-xs font-semibold text-secondary mb-2" style="display: block; text-transform: uppercase; letter-spacing: 0.5px;">Kategori</label>
+                    <select id="formCategory" required style="height: 2.75rem; font-size: 0.9375rem;"></select>
+                </div>
+                
+                <div id="debtFields" class="hide">
+                    <div style="margin-bottom: 1.25rem;">
+                        <label class="text-xs font-semibold text-secondary mb-2" style="display: block; text-transform: uppercase; letter-spacing: 0.5px;">Nama</label>
+                        <input type="text" id="formPersonName" placeholder="Masukkan nama" style="font-size: 0.9375rem;">
+                    </div>
+                    <div style="margin-bottom: 1.25rem;">
+                        <label class="text-xs font-semibold text-secondary mb-2" style="display: block; text-transform: uppercase; letter-spacing: 0.5px;">Jatuh Tempo</label>
+                        <input type="date" id="formDueDate" style="font-size: 0.9375rem;">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <label class="text-xs font-semibold text-secondary mb-2" style="display: block; text-transform: uppercase; letter-spacing: 0.5px;">Catatan</label>
+                    <input type="text" id="formDescription" placeholder="Tambahkan catatan (opsional)" style="font-size: 0.9375rem;">
+                </div>
+                
+                <div style="display: flex; gap: 0.75rem; padding-top: 1rem;">
+                    <button type="button" onclick="closeModal()" style="flex: 1; height: 2.75rem; border-radius: 0.75rem; font-weight: 600; font-size: 0.9375rem; transition: all 0.2s; border: none;" class="bg-secondary text-primary hover:opacity-80">Batal</button>
+                    <button type="button" id="submitBtn" style="flex: 1; height: 2.75rem; border-radius: 0.75rem; font-weight: 600; font-size: 0.9375rem; background: linear-gradient(135deg, #2563EB 0%, #1d4ed8 100%); color: white; border: none; transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
